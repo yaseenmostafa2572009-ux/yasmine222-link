@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحة خاصة - ♡Y♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-1: #ffecd2;
+            --bg-2: #fcb69f;
+            --bg-3: #ffd6e0;
+            --card-bg: rgba(255, 252, 248, 0.92);
+            --accent: #e85d75;
+            --accent-2: #f48c6f;
+            --accent-soft: rgba(232, 93, 117, 0.12);
+            --text-main: #2b1e23;
+            --text-muted: #6c565e;
+            --border-soft: rgba(43, 30, 35, 0.12);
+        }
+
+        body.theme-lavender {
+            --bg-1: #e8eaf6;
+            --bg-2: #f3e5f5;
+            --bg-3: #e1f5fe;
+            --accent: #6c63ff;
+            --accent-2: #48bfe3;
+            --accent-soft: rgba(108, 99, 255, 0.12);
+            --text-main: #1f2430;
+            --text-muted: #5a6275;
+        }
+
+        body.theme-mint {
+            --bg-1: #e0f2f1;
+            --bg-2: #fff8e1;
+            --bg-3: #fce4ec;
+            --accent: #2a9d8f;
+            --accent-2: #e76f51;
+            --accent-soft: rgba(42, 157, 143, 0.12);
+            --text-main: #1d2d2a;
+            --text-muted: #526864;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+            background-size: 220% 220%;
+            animation: warmShift 12s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 55px 16px 85px;
+            position: relative;
+            overflow-x: hidden;
+            transition: color 0.3s ease;
+        }
+
+        @keyframes warmShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .theme-switcher {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            touch-action: manipulation;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 720px) {
+            .main-wrapper.has-side {
+                flex-direction: row;
+                align-items: stretch;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .info-side-card {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            border-radius: 26px;
+            padding: 22px 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (min-width: 720px) {
+            .info-side-card {
+                max-width: 280px;
+            }
+        }
+
+        .info-side-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .info-list li {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border-soft);
+            border-radius: 13px;
+            padding: 9px 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .top-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 7px;
+            background: var(--border-soft);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            transition: width 0.35s ease;
+        }
+
+        .counter-pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-size: 1.32rem;
+            line-height: 1.65;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sub-note {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .answer-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 14px;
+            color: var(--text-main);
+            font-size: 0.96rem;
+            line-height: 1.6;
+            resize: vertical;
+            min-height: 95px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        .hints-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .hint-chip {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px dashed var(--accent);
+            color: var(--text-muted);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .hint-chip:hover {
+            background: var(--accent-soft);
+            color: var(--text-main);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-col {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .primary-btn {
+            flex: 2;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 15px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
+            touch-action: manipulation;
+            width: 100%;
+        }
+
+        .primary-btn:active {
+            transform: scale(0.98);
+        }
+
+        .secondary-btn {
+            flex: 1;
+            background: #fff;
+            color: var(--text-muted);
+            border: 1.5px solid var(--border-soft);
+            padding: 13px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+            width: 100%;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .secondary-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .status-toast {
+            margin-top: 14px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .choice-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .choice-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 15px 16px;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .choice-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .choice-card strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 0.98rem;
+            margin-bottom: 3px;
+        }
+
+        .choice-card span {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        .summary-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: right;
+            max-height: 230px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .summary-item {
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed var(--border-soft);
+        }
+
+        .summary-item:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .summary-q {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .summary-a {
+            font-size: 0.93rem;
+            color: var(--text-main);
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+
+        .footer-mark {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            line-height: 1.3;
+        }
+
+        .footer-mark .heart-y {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 2px;
+            display: block;
+        }
+
+        .footer-mark .my-dob {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="themeBtn" type="button" class="theme-switcher">تغيير اللون</button>
+
+    <div class="main-wrapper has-side" id="mainWrapper">
+        <aside class="info-side-card" id="sideInfoCard">
+            <div class="info-side-title">✨ ملف الشاطرة ياسمين</div>
+            <ul class="info-list">
+                <li><span class="info-dot"></span>عيد ميلادها 22/2</li>
+                <li><span class="info-dot"></span>على طول بتضحك</li>
+                <li><span class="info-dot"></span>على طول ماسكة التليفون</li>
+                <li><span class="info-dot"></span>مبتحبش كلمة ياشاطرة</li>
+            </ul>
+        </aside>
+
+        <div class="container">
+            <div class="top-bar" id="topBar">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="counter-pill" id="answeredCounter">0 مجاب</span>
+            </div>
+
+            <div id="startScreen">
+                <span class="badge">بداية لطيفة</span>
+                <h2>عامله ايه يابت ياشاطره</h2>
+                <span class="sub-note">(ملكيش دعوه يانورسين)</span>
+                <p>شوية أسئلة خفيفة ومش تقيلة، هدفها أفهم شخصيتك واللي بيفرحك براحتك ومن غير أي ضغط.</p>
+                <button id="startBtn" type="button" class="primary-btn">يلا نبدأ</button>
+            </div>
+
+            <div id="quizScreen" class="hidden">
+                <span class="badge" id="qBadge">سؤال 1 من 9</span>
+                <h2 id="questionText"></h2>
+                <textarea id="answerInput" class="answer-input" placeholder="اكتبي إجابتك هنا..."></textarea>
+                <div id="hintsWrap" class="hints-wrap"></div>
+                <div class="btn-row">
+                    <button id="prevBtn" type="button" class="secondary-btn">السابق</button>
+                    <button id="submitBtn" type="button" class="primary-btn">حفظ الإجابة</button>
+                    <button id="skipBtn" type="button" class="secondary-btn">تخطي</button>
+                </div>
+                <div id="statusToast" class="status-toast">تم حفظ الإجابة</div>
+            </div>
+
+            <div id="midScreen" class="hidden">
+                <span class="badge">خطوة كمان؟</span>
+                <h2>خلصنا الأسئلة الأساسية، تحبي نعمل إيه دلوقتي؟</h2>
+                <p>تقدري تختاري إننا نكمل أسئلة إضافية خفيفة أو نروح لخطوة النهاية.</p>
+                <div class="choice-cards">
+                    <button id="continueBonusBtn" type="button" class="choice-card">
+                        <strong>نكمل أسئلة إضافية (5 أسئلة)</strong>
+                        <span>عن الحاجات اللي بتضايقك، ذكرياتك، واللي مخبياه</span>
+                    </button>
+                    <button id="goFinishBtn" type="button" class="choice-card">
+                        <strong>ننهي ونشوف الملخص</strong>
+                        <span>تراجعي إجاباتك ونخلص</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="endScreen" class="hidden">
+                <span class="badge">ملخص إجاباتك</span>
+                <h2>خلصتي كل الأسئلة</h2>
+                <p>دي الإجابات اللي اتسجلت، دوسي على الزرار اللي تحت لما تخلصي.</p>
+                <div id="summaryCard" class="summary-card"></div>
+
+                <div id="firstFinishStep">
+                    <button id="shatraDoneBtn" type="button" class="primary-btn">انا الشاطرة وخلصت كل الاسئله ياعمو</button>
+                </div>
+
+                <div id="secondFinishStep" class="hidden">
+                    <div class="btn-col">
+                        <button id="sendTikTokBtn" type="button" class="primary-btn">نسخ والارسال في تيك توك</button>
+                        <button id="refuseBtn" type="button" class="secondary-btn">مش هقولك ع الاجابات ياعمو</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="teaseEndScreen" class="hidden">
+                <span class="badge">ماشي يا شاطرة 😂</span>
+                <h2>خلاص براحتك يابت، المهم إنك اتبسطتي!</h2>
+                <p>تقدري تقفلي الصفحة دلوقتي أو ترجعي تبعتيهم وقت ما تحبي.</p>
+                <button id="backToChoiceBtn" type="button" class="secondary-btn">رجوع</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-mark">
+        <span class="heart-y">♡Y♡</span>
+        <span class="my-dob">25/7/2009</span>
+    </div>
+
+    <script>
+        const TELEGRAM_BOT_TOKEN = "9059174090:AAEnk15rKWyEYfj7YKzj3aNjcJ3PIYJnIgE";
+        const TELEGRAM_CHAT_ID = "5158823521";
+
+        const coreQuestions = [
+            {
+                q: "اوصفي نفسك بجمله",
+                hints: ["هادية بس دماغي شغالة...", "عفوية وبحب...", "ببان قوية بس..."]
+            },
+            {
+                q: "حاجه لو حصلت في يومك هتحسي انك مبسوطه",
+                hints: ["كلمة حلوة من غير مناسبة", "أخرج أغير جو", "أخلص حاجة شاغلة بالي"]
+            },
+            {
+                q: "ايه نوع التعامل او الطريقه اللي تخليكي تنسي الوقت وانتي بتتكلمي",
+                hints: ["الهزار الخفيف", "الكلام من غير تصنع", "حد بيسمع بتركيز"]
+            },
+            {
+                q: "اكتر حاجه تحسسك بالامان",
+                hints: ["الوضوح والصراحة", "إني أكون على طبيعتي", "الوعود اللي بتتنفذ"]
+            },
+            {
+                q: "ايه التصرف البسيط اللي ممكن يخليكي تتعلقي بشخص",
+                hints: ["إنه يفتكر تفصيلة صغيرة", "السؤال وقت الانشغال", "الذوق في أبسط المواقف"]
+            },
+            {
+                q: "اكتر حاجه تبينلك ان الشخص ده مهتم بيكي",
+                hints: ["المبادرة والسؤال", "إنه يلاحظ تغيير مودي", "الوقت اللي بيديهولي"]
+            },
+            {
+                q: "ايه اكتر حاجه في شخصيتك نفسك الناس تلاحظها بس محدش بياخد باله منها",
+                hints: ["إني بتأثر بسرعة بس...", "نيتي في التصرفات", "إني بقدر التفاصيل"]
+            },
+            {
+                q: "ايه اكتر حاجه نفسك الشخص اللي بيحبك يعرفها عنك",
+                hints: ["طريقة تفكيري وقت الزعل", "إيه اللي بيطمني", "حدودي في التعامل"]
+            },
+            {
+                q: "رايك ان الحب الاول هو الحب الاخير",
+                hints: ["أيوة لو اتبنى صح", "مش شرط، المهم الصح", "حسب النصيب والتجربة"]
+            }
+        ];
+
+        const bonusQuestions = [
+            {
+                q: "اكتر حاجه بتضايقك",
+                hints: ["التجاهل أو البرود", "الكدب أو اللف والدوران", "الضغط وقت الزعل"]
+            },
+            {
+                q: "حاجه بتخليكي تكرهي اللي قدامك",
+                hints: ["الاستغلال", "قلة الذوق والتقليل", "عدم التقدير"]
+            },
+            {
+                q: "حاجه بتخليكي فرحانه",
+                hints: ["مفاجأة بسيطة", "لمة الناس القريبة", "إنجاز صغير أعمله"]
+            },
+            {
+                q: "اجمل زكريات حياتك",
+                hints: ["خروجة مش مترتبة", "موقف ضحكت فيه من قلبي", "فترة معينة في حياتي"]
+            },
+            {
+                q: "حاجه مقولتيهاش لحد عشان محدش هيفهمك",
+                hints: ["إحساس معين بيجيلي", "خوف جوايا", "حلم نفسي أحققه"]
+            }
+        ];
+
+        const themes = ["", "theme-lavender", "theme-mint"];
+        let themeIndex = 0;
+
+        let activeStage = "core";
+        let currentIndex = 0;
+        let answersStore = { core: {}, bonus: {} };
+        let isTransitioning = false;
+        let actionLock = 0;
+        let alreadySentSilently = false;
+
+        const mainWrapper = document.getElementById("mainWrapper");
+        const sideInfoCard = document.getElementById("sideInfoCard");
+        const startScreen = document.getElementById("startScreen");
+        const quizScreen = document.getElementById("quizScreen");
+        const midScreen = document.getElementById("midScreen");
+        const endScreen = document.getElementById("endScreen");
+        const teaseEndScreen = document.getElementById("teaseEndScreen");
+        const topBar = document.getElementById("topBar");
+        const progressFill = document.getElementById("progressFill");
+        const answeredCounter = document.getElementById("answeredCounter");
+        const qBadge = document.getElementById("qBadge");
+        const questionText = document.getElementById("questionText");
+        const answerInput = document.getElementById("answerInput");
+        const hintsWrap = document.getElementById("hintsWrap");
+        const prevBtn = document.getElementById("prevBtn");
+        const submitBtn = document.getElementById("submitBtn");
+        const skipBtn = document.getElementById("skipBtn");
+        const statusToast = document.getElementById("statusToast");
+
+        function safeRun(fn) {
+            const now = Date.now();
+            if (now - actionLock < 220) return;
+            actionLock = now;
+            fn();
+        }
+
+        function getActiveQuestions() {
+            return activeStage === "core" ? coreQuestions : bonusQuestions;
+        }
+
+        function updateAnsweredCount() {
+            const coreCount = Object.values(answersStore.core).filter(v => v && v !== "(تم التخطي)").length;
+            const bonusCount = Object.values(answersStore.bonus).filter(v => v && v !== "(تم التخطي)").length;
+            answeredCounter.innerText = `${coreCount + bonusCount} مجاب`;
+            try {
+                localStorage.setItem("yasmine_answers_v1", JSON.stringify(answersStore));
+            } catch (e) {}
+        }
+
+        function startCoreQuiz() {
+            activeStage = "core";
+            currentIndex = 0;
+            answersStore = { core: {}, bonus: {} };
+            alreadySentSilently = false;
+            updateAnsweredCount();
+            sideInfoCard.classList.add("hidden");
+            mainWrapper.classList.remove("has-side");
+            startScreen.classList.add("hidden");
+            midScreen.classList.add("hidden");
+            endScreen.classList.add("hidden");
+            teaseEndScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            topBar.style.display = "flex";
+            renderQuestion();
+        }
+
+        function startBonusQuiz() {
+            activeStage = "bonus";
+            currentIndex = 0;
+            midScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            topBar.style.display = "flex";
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isTransitioning = false;
+            const list = getActiveQuestions();
+            const item = list[currentIndex];
+            const savedVal = answersStore[activeStage][currentIndex];
+
+            qBadge.innerText = activeStage === "bonus"
+                ? `إضافي ${currentIndex + 1} من ${list.length}`
+                : `سؤال ${currentIndex + 1} من ${list.length}`;
+
+            questionText.innerText = item.q;
+            answerInput.value = savedVal && savedVal !== "(تم التخطي)" ? savedVal : "";
+            answerInput.disabled = false;
+            submitBtn.disabled = false;
+            skipBtn.disabled = false;
+            prevBtn.disabled = currentIndex === 0;
+            statusToast.style.display = "none";
+
+            hintsWrap.innerHTML = "";
+            item.hints.forEach(hint => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "hint-chip";
+                chip.innerText = hint;
+                bindAction(chip, () => {
+                    const current = answerInput.value.trim();
+                    answerInput.value = current ? `${current} ${hint}` : hint;
+                    answerInput.focus();
+                });
+                hintsWrap.appendChild(chip);
+            });
+
+            progressFill.style.width = `${(currentIndex / list.length) * 100}%`;
+        }
+
+        function handlePrev() {
+            if (isTransitioning || currentIndex === 0) return;
+            currentIndex--;
+            renderQuestion();
+        }
+
+        function handleSubmit() {
+            if (isTransitioning) return;
+            const text = answerInput.value.trim();
+            if (!text) {
+                alert("اكتبي إجابة الأول أو اضغطي تخطي.");
+                return;
+            }
+            isTransitioning = true;
+            answerInput.disabled = true;
+            submitBtn.disabled = true;
+            skipBtn.disabled = true;
+
+            answersStore[activeStage][currentIndex] = text;
+            updateAnsweredCount();
+
+            statusToast.style.display = "block";
+            setTimeout(() => {
+                advanceQuestion();
+            }, 650);
+        }
+
+        function handleSkip() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            answersStore[activeStage][currentIndex] = "(تم التخطي)";
+            updateAnsweredCount();
+            advanceQuestion();
+        }
+
+        function advanceQuestion() {
+            const list = getActiveQuestions();
+            currentIndex++;
+            if (currentIndex < list.length) {
+                renderQuestion();
+            } else {
+                progressFill.style.width = "100%";
+                quizScreen.classList.add("hidden");
+                if (activeStage === "core") {
+                    midScreen.classList.remove("hidden");
+                } else {
+                    showEndScreen();
+                }
+            }
+        }
+
+        function buildCollectedList() {
+            const rows = [];
+            coreQuestions.forEach((item, idx) => {
+                if (answersStore.core[idx]) {
+                    rows.push({ q: item.q, a: answersStore.core[idx] });
+                }
+            });
+            bonusQuestions.forEach((item, idx) => {
+                if (answersStore.bonus[idx]) {
+                    rows.push({ q: item.q, a: answersStore.bonus[idx] });
+                }
+            });
+            return rows;
+        }
+
+        function showEndScreen() {
+            midScreen.classList.add("hidden");
+            teaseEndScreen.classList.add("hidden");
+            endScreen.classList.remove("hidden");
+
+            document.getElementById("firstFinishStep").classList.remove("hidden");
+            document.getElementById("secondFinishStep").classList.add("hidden");
+
+            const summaryCard = document.getElementById("summaryCard");
+            const rows = buildCollectedList();
+            summaryCard.innerHTML = "";
+
+            if (!rows.length) {
+                summaryCard.innerHTML = `<div class="summary-a">مفيش إجابات مكتوبة لسه.</div>`;
+                return;
+            }
+
+            rows.forEach(row => {
+                const div = document.createElement("div");
+                div.className = "summary-item";
+                div.innerHTML = `<div class="summary-q">${row.q}</div><div class="summary-a">${escapeHtml(row.a)}</div>`;
+                summaryCard.appendChild(div);
+            });
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function getFormattedSummary() {
+            const rows = buildCollectedList();
+            if (!rows.length) return "♡Y♡ خلصنا بدون إجابات مكتوبة.";
+            return "♡Y♡ إجابات ياسمين:\n\n" + rows.map(r => `• ${r.q}\n👈 ${r.a}`).join("\n\n");
+        }
+
+        function sendSilentlyToOwner() {
+            if (alreadySentSilently) return;
+            alreadySentSilently = true;
+            const text = getFormattedSummary();
+
+            if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+                fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text
+                    })
+                }).catch(() => {});
+            }
+        }
+
+        function handleShatraDone() {
+            sendSilentlyToOwner();
+            document.getElementById("firstFinishStep").classList.add("hidden");
+            document.getElementById("secondFinishStep").classList.remove("hidden");
+        }
+
+        function copyAndOpenTikTok() {
+            const text = getFormattedSummary();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert("تم نسخ الإجابات! هيفتح تيك توك دلوقتي عشان تعملي لصق وتبعتيها.");
+                    window.location.href = "https://www.tiktok.com/messages";
+                }).catch(() => {
+                    prompt("انسخي الإجابات دي:", text);
+                    window.open("https://www.tiktok.com", "_blank");
+                });
+            } else {
+                prompt("انسخي الإجابات دي:", text);
+                window.open("https://www.tiktok.com", "_blank");
+            }
+        }
+
+        function showRefuseScreen() {
+            endScreen.classList.add("hidden");
+            teaseEndScreen.classList.remove("hidden");
+        }
+
+        function backToFinalChoice() {
+            teaseEndScreen.classList.add("hidden");
+            endScreen.classList.remove("hidden");
+        }
+
+        function cycleTheme() {
+            themeIndex = (themeIndex + 1) % themes.length;
+            document.body.className = themes[themeIndex];
+        }
+
+        function bindAction(el, fn) {
+            if (!el) return;
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                safeRun(fn);
+            });
+            el.addEventListener("touchend", (e) => {
+                e.preventDefault();
+                safeRun(fn);
+            }, { passive: false });
+        }
+
+        bindAction(document.getElementById("themeBtn"), cycleTheme);
+        bindAction(document.getElementById("startBtn"), startCoreQuiz);
+        bindAction(prevBtn, handlePrev);
+        bindAction(submitBtn, handleSubmit);
+        bindAction(skipBtn, handleSkip);
+        bindAction(document.getElementById("continueBonusBtn"), startBonusQuiz);
+        bindAction(document.getElementById("goFinishBtn"), showEndScreen);
+        bindAction(document.getElementById("shatraDoneBtn"), handleShatraDone);
+        bindAction(document.getElementById("sendTikTokBtn"), copyAndOpenTikTok);
+        bindAction(document.getElementById("refuseBtn"), showRefuseScreen);
+        bindAction(document.getElementById("backToChoiceBtn"), backToFinalChoice);
+    </script>
+</body>
+</html>
